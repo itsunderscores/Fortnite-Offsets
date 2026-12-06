@@ -34,7 +34,7 @@
     "PawnPrivate":       "0x2f0",
     "PlayerState":       "0x298",
     "TeamIndex":         "0x1001",
-    "PlayerName":        "0x9f0",
+    "PlayerName":        "0xa70",
     "KillScore":         "0x1018",
     "Platform":          "0x408",
     "bIsDying":          "0x738",
