@@ -164,7 +164,7 @@ Values are copied from `offsets.h`. Globals (`UWORLD`, `gEngine`) are relative t
 | **PawnPrivate** | `0x2F0` | `APlayerState::PawnPrivate` |
 | **PlayerState** | `0x298` | `APawn::PlayerState` |
 | **TeamIndex** | `0x1001` | `AFortPlayerStateAthena::TeamIndex` |
-| **PlayerName** | `0x9F0` | `AFortPlayerState` username struct (`FText`, encrypted) |
+| **PlayerName** | `0xa70` | `AFortPlayerState` username struct (`FText`, encrypted) |
 | **KillScore** | `0x1018` | `AFortPlayerStateAthena::KillScore` |
 | **Platform** | `0x408` | `AFortPlayerState::Platform` |
 | **HabaneroComponent** | `0x9A0` | `AFortPlayerState::HabaneroComponent` |
