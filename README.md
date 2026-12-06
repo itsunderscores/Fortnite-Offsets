@@ -4,9 +4,9 @@ Up-to-date Unreal Engine offsets for Fortnite, dumped as both a C++ header (`off
 
 | | |
 |---|---|
-| **Last updated** | November 24, 2026 |
-| **Last checked** | December 5, 2026 at 8:33 PM ET |
-| **Status** | Fortnite+Release-43.11-CL-60803671 |
+| **Last updated** | December 5, 2026 |
+| **Last checked** | December 5, 2026 at 5:40 PM PT |
+| **Status** | Fortnite+Release-44.00-CL-61084164 |
 | **Formats** | `offsets.h` · `offsets.json` |
 | **SDK Viewer** | [underscores.dev](https://underscores.dev/) |
 | **Contact** | [t.me/ReadAccess](https://t.me/ReadAccess) |
@@ -82,7 +82,7 @@ auto pawn          = Read<uintptr_t>(controller + offsets::player::LocalPawn);
 auto mesh          = Read<uintptr_t>(pawn + offsets::player::Mesh);
 ```
 
-`UWORLD` at `0x1C14D610` is encrypted. There is no decrypt in this dump yet — use the chain above.
+`UWORLD` at `0x1C5CA2F0` is encrypted. There is no decrypt in this dump yet — use the chain above.
 
 If you load offsets at runtime instead of compiling them in, parse `offsets.json`. The keys match the C++ names.
 
@@ -98,29 +98,29 @@ Values are copied from `offsets.h`. Globals (`UWORLD`, `gEngine`) are relative t
 
 | Name | Offset | Label |
 |---|---|---|
-| **UWorld** (`UWORLD`) | `0x1C14D610` | Encrypted `GWorld` RVA — listed for reference; use `gEngine` chain for `UWorld` |
-| **UEngine** (`gEngine`) | `0x1C14F058` | Global `GEngine` pointer — `base + gEngine` |
+| **UWorld** (`UWORLD`) | `0x1C5CA2F0` | Encrypted `GWorld` RVA — listed for reference; use `gEngine` chain for `UWorld` |
+| **UEngine** (`gEngine`) | `0x1C5CBD78` | Global `GEngine` pointer — `base + gEngine` |
 
 #### World chain
 
 | Name | Offset | Label |
 |---|---|---|
 | **GameViewport** | `0xB70` | `UEngine::GameViewport` |
-| **GameInstance** | `0x248` | `UWorld::OwningGameInstance` |
-| **GameState** | `0x1D0` | `UWorld::GameState` |
-| **PersistentLevel** | `0x38` | `UWorld::PersistentLevel` |
-| **Levels** | `0x1E8` | `UWorld::Levels` |
-| **Actors** | `0x208` | `ULevelActorContainer::Actors` |
+| **GameInstance** | `0x258` | `UWorld::OwningGameInstance` |
+| **GameState** | `0x1E0` | `UWorld::GameState` |
+| **PersistentLevel** | `0x40` | `UWorld::PersistentLevel` |
+| **Levels** | `0x1F8` | `UWorld::Levels` |
+| **Actors** | `0x130` | `ULevelActorContainer::Actors` |
 | **PlayerArray** | `0x290` | `AGameStateBase::PlayerArray` |
 | **ServerWorldTime** | `0x2B0` | `AGameStateBase::ServerWorldTimeSecondsDelta` |
-| **Seconds** | `0x190` | `UWorld::TimeSeconds` — `RotationPointer + 0x10` |
+| **Seconds** | `0x1A0` | `UWorld::TimeSeconds` — `RotationPointer + 0x10` |
 
 #### Actor / component
 
 | Name | Offset | Label |
 |---|---|---|
 | **RootComponent** | `0x1B0` | `AActor::RootComponent` |
-| **RelativeLocation** | `0x140` | `USceneComponent::RelativeLocation` |
+| **RelativeLocation** | `0x138` | `USceneComponent::RelativeLocation` |
 | **ComponentToWorld** | `0x1E0` | `USceneComponent::ComponentToWorld` (`Mobility + 0x3D`) |
 
 `Mesh` lives under **player** (`ACharacter::Mesh @ 0x2F8`).
@@ -132,24 +132,24 @@ Values are copied from `offsets.h`. Globals (`UWORLD`, `gEngine`) are relative t
 | **BoneArray** | `0x660` | `USkeletalMeshComponent` bone `TArray` (primary) |
 | **BoneArray_cache** | `0x670` | `USkeletalMeshComponent` bone `TArray` (secondary) — always `BoneArray + 0x10` |
 | **CurrentReadComponentTransforms** | `0x48` | `USkeletalMeshComponent` active bone buffer index |
-| **CachedComponentSpaceTransforms** | `0x9C8` | `USkeletalMeshComponent::CachedComponentSpaceTransforms` |
-| **LastRenderTime** | `0x290` | `UPrimitiveComponent::LastRenderTimeOnScreen` |
+| **CachedComponentSpaceTransforms** | `0x9B8` | `USkeletalMeshComponent::CachedComponentSpaceTransforms` |
+| **LastRenderTime** | `0x330` | `UPrimitiveComponent::LastRenderTimeOnScreen` |
 
 #### Camera / view
 
 | Name | Offset | Label |
 |---|---|---|
-| **LocationPointer** | `0x170` | `UWorld` camera location pointer (view chain) |
-| **RotationPointer** | `0x180` | `UWorld` camera rotation pointer (view chain) |
+| **LocationPointer** | `0x180` | `UWorld` camera location pointer (view chain) |
+| **RotationPointer** | `0x190` | `UWorld` camera rotation pointer (view chain) |
 | **FOV** | `0x37C` | `APlayerController` FOV scalar (degrees / 90) |
 
 #### Misc actor checks
 
 | Name | Offset | Label |
 |---|---|---|
-| **ReviveFromDBNOTime** | `0x4E60` | `AFortPlayerPawnAthena::ReviveFromDBNOTime` |
-| **LifespanAfterDeath** | `0x10D0` | `AFortAthenaVehicle::LifespanAfterDeath` |
-| **ServerCriticalHealth** | `0x1C5C` | `AFortAthenaVehicle::ServerCriticalHealth` |
+| **ReviveFromDBNOTime** | `0x5050` | `AFortPlayerPawnAthena::ReviveFromDBNOTime` |
+| **LifespanAfterDeath** | `0x10F0` | `AFortAthenaVehicle::LifespanAfterDeath` |
+| **ServerCriticalHealth** | `0x1C6C` | `AFortAthenaVehicle::ServerCriticalHealth` |
 
 ### Player
 
@@ -163,13 +163,13 @@ Values are copied from `offsets.h`. Globals (`UWORLD`, `gEngine`) are relative t
 | **LocalPawn** | `0x320` | `APlayerController::AcknowledgedPawn` |
 | **PawnPrivate** | `0x2F0` | `APlayerState::PawnPrivate` |
 | **PlayerState** | `0x298` | `APawn::PlayerState` |
-| **TeamIndex** | `0xF81` | `AFortPlayerStateAthena::TeamIndex` |
+| **TeamIndex** | `0x1001` | `AFortPlayerStateAthena::TeamIndex` |
 | **PlayerName** | `0x9F0` | `AFortPlayerState` username struct (`FText`, encrypted) |
-| **KillScore** | `0xF98` | `AFortPlayerStateAthena::KillScore` |
+| **KillScore** | `0x1018` | `AFortPlayerStateAthena::KillScore` |
 | **Platform** | `0x408` | `AFortPlayerState::Platform` |
-| **HabaneroComponent** | `0x920` | `AFortPlayerState::HabaneroComponent` |
-| **bIsDying** | `0x770` | `AFortPawn::bIsDying` (bit 5) |
-| **bIsDBNO** | `0x8CA` | `AFortPawn::bIsDBNO` (bit 0) |
+| **HabaneroComponent** | `0x9A0` | `AFortPlayerState::HabaneroComponent` |
+| **bIsDying** | `0x738` | `AFortPawn::bIsDying` (bit 5) |
+| **bIsDBNO** | `0x8A8` | `AFortPawn::bIsDBNO` (bit 0) |
 | **bIsABot** | `0x282` | `APlayerState::bIsABot` (bit 3) |
 | **bIsCrouched** | `0x440` | `ACharacter::bIsCrouched` (bit 0) |
 
@@ -179,17 +179,17 @@ Values are copied from `offsets.h`. Globals (`UWORLD`, `gEngine`) are relative t
 
 | Name | Offset | Label |
 |---|---|---|
-| **CurrentWeapon** | `0xA18` | `AFortPawn::CurrentWeapon` |
-| **WeaponData** | `0x658` | `AFortWeapon::WeaponData` |
+| **CurrentWeapon** | `0x9F8` | `AFortPawn::CurrentWeapon` |
+| **WeaponData** | `0x698` | `AFortWeapon::WeaponData` |
 | **ItemName** | `0x38` | `UItemDefinitionBase::ItemName` |
-| **AmmoCount** | `0x1188` | `AFortWeapon::AmmoCount` |
-| **bIsReloadingWeapon** | `0x371` | `AFortWeapon::bIsReloadingWeapon` (bit 0) |
-| **LastFireTime** | `0x1084` | `AFortWeapon::LastFireTime` |
-| **LastFireTimeVerified** | `0x108C` | `AFortWeapon::LastFireTimeVerified` |
+| **AmmoCount** | `0x1230` | `AFortWeapon::AmmoCount` |
+| **bIsReloadingWeapon** | `0x3B9` | `AFortWeapon::bIsReloadingWeapon` (bit 0) |
+| **LastFireTime** | `0x1124` | `AFortWeapon::LastFireTime` |
+| **LastFireTimeVerified** | `0x112C` | `AFortWeapon::LastFireTimeVerified` |
 | **LastDamagedTime** | `0xE70` | `AFortPawn::LastDamagedTime` |
-| **ProjectileSpeed** | `0x213C` | `AFortWeapon` projectile speed (float on weapon) |
-| **ProjectileGravity** | `0x2140` | `AFortWeapon::ProjectileGravityScale` — `ProjectileSpeed + 0x4` |
-| **ComponentVelocity** | `0x188` | `USceneComponent::ComponentVelocity` (read from `RootComponent`) |
+| **ProjectileSpeed** | `0x2428` | `AFortWeapon` projectile speed (float on weapon) |
+| **ProjectileGravity** | `0x242C` | `AFortWeapon::ProjectileGravityScale` — `ProjectileSpeed + 0x4` |
+| **ComponentVelocity** | `0x180` | `USceneComponent::ComponentVelocity` (read from `RootComponent`) |
 
 ### Aim
 
@@ -197,13 +197,13 @@ Values are copied from `offsets.h`. Globals (`UWORLD`, `gEngine`) are relative t
 
 | Name | Offset | Label |
 |---|---|---|
-| **TargetedFortPawn** | `0x1750` | `AFortPlayerController::TargetedFortPawn` |
-| **LocationUnderReticle** | `0x2218` | `AFortPlayerController::LocationUnderReticle` |
+| **TargetedFortPawn** | `0x17B8` | `AFortPlayerController::TargetedFortPawn` |
+| **LocationUnderReticle** | `0x2280` | `AFortPlayerController::LocationUnderReticle` |
 | **NetConnection** | `0x4B0` | `APlayerController::NetConnection` |
 | **RotationInput** | `0x4B8` | Rotation write — `NetConnection + 0x08` |
-| **WeaponOffsetCorrection** | `0x23D0` | `AFortPlayerController::WeaponOffsetCorrection` |
-| **WeaponRecoilOffset** | `0x23B8` | `AFortPlayerController::WeaponRecoilOffset` |
-| **PlayerAimOffset** | `0x23A0` | `AFortPlayerController::PlayerAimOffset` |
+| **WeaponOffsetCorrection** | `0x2440` | `AFortPlayerController::WeaponOffsetCorrection` |
+| **WeaponRecoilOffset** | `0x2428` | `AFortPlayerController::WeaponRecoilOffset` |
+| **PlayerAimOffset** | `0x2410` | `AFortPlayerController::PlayerAimOffset` |
 
 ### Loot
 
@@ -211,10 +211,10 @@ Values are copied from `offsets.h`. Globals (`UWORLD`, `gEngine`) are relative t
 
 | Name | Offset | Label |
 |---|---|---|
-| **SpawnSourceOverride** | `0xBC0` | `ABuildingContainer::SpawnSourceOverride` |
-| **SearchedFlags** | `0xD2A` | `ABuildingContainer` (`bAlreadySearched` bit 4) |
-| **SearchText** | `0xD80` | `ABuildingContainer::SearchText` |
-| **ChosenRandomUpgrade** | `0xC0C` | `ABuildingContainer::ChosenRandomUpgrade` |
+| **SpawnSourceOverride** | `0xBC8` | `ABuildingContainer::SpawnSourceOverride` |
+| **SearchedFlags** | `0xD32` | `ABuildingContainer` (`bAlreadySearched` bit 4) |
+| **SearchText** | `0xD90` | `ABuildingContainer::SearchText` |
+| **ChosenRandomUpgrade** | `0xC14` | `ABuildingContainer::ChosenRandomUpgrade` |
 
 ### Pickup
 
@@ -232,7 +232,7 @@ Values are copied from `offsets.h`. Globals (`UWORLD`, `gEngine`) are relative t
 | **ItemDefinitionName** | `0x38` | `UItemDefinitionBase::ItemName` |
 | **ItemDefinitionDataList** | `0x68` | `UItemDefinitionBase::DataList` |
 | **WeaponDisplayTier** | `0x296` | `UFortWeaponItemDefinition::DisplayTier` |
-| **RarityStruct** | `0x1944CB50` | `GRarityStruct` — module offset, not an absolute pointer |
+| **RarityStruct** | `0x197B5790` | `GRarityStruct` — module offset, not an absolute pointer |
 
 ---
 
@@ -296,7 +296,7 @@ These headers are examples of how the offsets are typically read. Copy what you 
 - **Names** — `PlayerName` is encrypted. Use the decrypt in `PlayerName.h`, do not treat it as a raw string.
 - **Visibility** — `VisCheck.h` treats a mesh as hidden if `Seconds - LastRenderTime > 0.06`.
 - **Ranked** — `HabaneroComponent` is on `PlayerState`. Ranked tier is read from that component (see `RankedProgress.h`).
-- **UWORLD** — The value at `0x1C14D610` is encrypted. Decrypt is not in this repo yet. Use `gEngine` → GameViewport → `+0x78` for `UWorld`.
+- **UWORLD** — The value at `0x1C5CA2F0` is encrypted. Decrypt is not in this repo yet. Use `gEngine` → GameViewport → `+0x78` for `UWorld`.
 - **Validation** — Always null-check pointers (`UWorld`, pawn, mesh, weapon). A bad chain is the usual cause of crashes after an update.
 
 Offsets outdated? Ping **[@ReadAccess](https://t.me/ReadAccess)** on Telegram.
