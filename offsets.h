@@ -38,7 +38,7 @@ namespace offsets
         constexpr std::uintptr_t PawnPrivate = 0x2F0; // APlayerState::PawnPrivate
         constexpr std::uintptr_t PlayerState = 0x298; // APawn::PlayerState
         constexpr std::uintptr_t TeamIndex = 0x1001; // AFortPlayerStateAthena::TeamIndex
-        constexpr std::uintptr_t PlayerName = 0x9F0; // PlayerName (calculated)
+        constexpr std::uintptr_t PlayerName = 0xa70; // PlayerName (calculated)
         constexpr std::uintptr_t KillScore = 0x1018; // AFortPlayerStateAthena::KillScore
         constexpr std::uintptr_t Platform = 0x408; // AFortPlayerState::Platform
         constexpr std::uintptr_t bIsDying = 0x738; // AFortPawn::bIsDying
