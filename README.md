@@ -5,8 +5,8 @@ Up-to-date Unreal Engine offsets for Fortnite, dumped as both a C++ header (`off
 | | |
 |---|---|
 | **Last updated** | December 5, 2026 |
-| **Last checked** | December 6, 2026 at 11:51 PM ET |
-| **Status** | Fortnite+Release-44.00-CL-61084164 |
+| **Last checked** | December 5, 2026 at 5:40 PM PT |
+| **Status** | Fortnite+Release-42.40-CL-59343437 |
 | **Formats** | `offsets.h` · `offsets.json` |
 | **SDK Viewer** | [underscores.dev](https://underscores.dev/) |
 | **Contact** | [t.me/ReadAccess](https://t.me/ReadAccess) |
@@ -20,19 +20,6 @@ Up-to-date Unreal Engine offsets for Fortnite, dumped as both a C++ header (`off
 - [What's in this repo](#whats-in-this-repo)
 - [SDK Viewer](#sdk-viewer)
 - [How to use](#how-to-use)
-- [Main offsets](#main-offsets)
-  - [Core / world](#core--world)
-    - [Globals](#globals)
-    - [World chain](#world-chain)
-    - [Actor / component](#actor--component)
-    - [Mesh / bones](#mesh--bones)
-    - [Camera / view](#camera--view)
-    - [Misc actor checks](#misc-actor-checks)
-  - [Player](#player)
-  - [Weapon](#weapon)
-  - [Aim](#aim)
-  - [Loot](#loot)
-  - [Pickup](#pickup)
 - [Common pointer chain](#common-pointer-chain)
 - [Helper snippets](#helper-snippets)
 - [Notes](#notes)
@@ -59,7 +46,7 @@ Up-to-date Unreal Engine offsets for Fortnite, dumped as both a C++ header (`off
 
 Browse classes, members, and offsets in the browser: **[underscores.dev](https://underscores.dev/)**.
 
-Use it when you need the full SDK, not just the dump in this README.
+Use it when you need the full SDK, not just the dump in this repo.
 
 ---
 
@@ -85,154 +72,6 @@ auto mesh          = Read<uintptr_t>(pawn + offsets::player::Mesh);
 `UWORLD` at `0x1C5CA2F0` is encrypted. There is no decrypt in this dump yet — use the chain above.
 
 If you load offsets at runtime instead of compiling them in, parse `offsets.json`. The keys match the C++ names.
-
----
-
-## Main offsets
-
-Values are copied from `offsets.h`. Globals (`UWORLD`, `gEngine`) are relative to the game module base. Resolve `UWorld` via `gEngine` → GameViewport → `+0x78`. Everything else is a class member offset. Labels use Unreal names (`Class::Member`).
-
-### Core / world
-
-#### Globals
-
-| Name | Offset | Label |
-|---|---|---|
-| **UWorld** (`UWORLD`) | `0x1C5CA2F0` | Encrypted `GWorld` RVA — listed for reference; use `gEngine` chain for `UWorld` |
-| **UEngine** (`gEngine`) | `0x1C5CBD78` | Global `GEngine` pointer — `base + gEngine` |
-
-#### World chain
-
-| Name | Offset | Label |
-|---|---|---|
-| **GameViewport** | `0xB70` | `UEngine::GameViewport` |
-| **GameInstance** | `0x258` | `UWorld::OwningGameInstance` |
-| **GameState** | `0x1E0` | `UWorld::GameState` |
-| **PersistentLevel** | `0x40` | `UWorld::PersistentLevel` |
-| **Levels** | `0x1F8` | `UWorld::Levels` |
-| **Actors** | `0x130` | `ULevelActorContainer::Actors` |
-| **PlayerArray** | `0x290` | `AGameStateBase::PlayerArray` |
-| **ServerWorldTime** | `0x2B0` | `AGameStateBase::ServerWorldTimeSecondsDelta` |
-| **Seconds** | `0x1A0` | `UWorld::TimeSeconds` — `RotationPointer + 0x10` |
-
-#### Actor / component
-
-| Name | Offset | Label |
-|---|---|---|
-| **RootComponent** | `0x1B0` | `AActor::RootComponent` |
-| **RelativeLocation** | `0x138` | `USceneComponent::RelativeLocation` |
-| **ComponentToWorld** | `0x1E0` | `USceneComponent::ComponentToWorld` (`Mobility + 0x3D`) |
-
-`Mesh` lives under **player** (`ACharacter::Mesh @ 0x2F8`).
-
-#### Mesh / bones
-
-| Name | Offset | Label |
-|---|---|---|
-| **BoneArray** | `0x660` | `USkeletalMeshComponent` bone `TArray` (primary) |
-| **BoneArray_cache** | `0x670` | `USkeletalMeshComponent` bone `TArray` (secondary) — always `BoneArray + 0x10` |
-| **CurrentReadComponentTransforms** | `0x48` | `USkeletalMeshComponent` active bone buffer index |
-| **CachedComponentSpaceTransforms** | `0x9B8` | `USkeletalMeshComponent::CachedComponentSpaceTransforms` |
-| **LastRenderTime** | `0x330` | `UPrimitiveComponent::LastRenderTimeOnScreen` |
-
-#### Camera / view
-
-| Name | Offset | Label |
-|---|---|---|
-| **LocationPointer** | `0x180` | `UWorld` camera location pointer (view chain) |
-| **RotationPointer** | `0x190` | `UWorld` camera rotation pointer (view chain) |
-| **FOV** | `0x37C` | `APlayerController` FOV scalar (degrees / 90) |
-
-#### Misc actor checks
-
-| Name | Offset | Label |
-|---|---|---|
-| **ReviveFromDBNOTime** | `0x5050` | `AFortPlayerPawnAthena::ReviveFromDBNOTime` |
-| **LifespanAfterDeath** | `0x10F0` | `AFortAthenaVehicle::LifespanAfterDeath` |
-| **ServerCriticalHealth** | `0x1C6C` | `AFortAthenaVehicle::ServerCriticalHealth` |
-
-### Player
-
-`UGameInstance` / `APlayerController` / `AFortPlayerState`
-
-| Name | Offset | Label |
-|---|---|---|
-| **Mesh** | `0x2F8` | `ACharacter::Mesh` (`SkeletalMeshComponent*`) |
-| **LocalPlayers** | `0x38` | `UGameInstance::LocalPlayers` |
-| **PlayerController** | `0x30` | `UPlayer::PlayerController` |
-| **LocalPawn** | `0x320` | `APlayerController::AcknowledgedPawn` |
-| **PawnPrivate** | `0x2F0` | `APlayerState::PawnPrivate` |
-| **PlayerState** | `0x298` | `APawn::PlayerState` |
-| **TeamIndex** | `0x1001` | `AFortPlayerStateAthena::TeamIndex` |
-| **PlayerName** | `0xa70` | `AFortPlayerState` username struct (`FText`, encrypted) |
-| **KillScore** | `0x1018` | `AFortPlayerStateAthena::KillScore` |
-| **Platform** | `0x408` | `AFortPlayerState::Platform` |
-| **HabaneroComponent** | `0x9A0` | `AFortPlayerState::HabaneroComponent` |
-| **bIsDying** | `0x738` | `AFortPawn::bIsDying` (bit 5) |
-| **bIsDBNO** | `0x8A8` | `AFortPawn::bIsDBNO` (bit 0) |
-| **bIsABot** | `0x282` | `APlayerState::bIsABot` (bit 3) |
-| **bIsCrouched** | `0x440` | `ACharacter::bIsCrouched` (bit 0) |
-
-### Weapon
-
-`AFortPawn` / `AFortWeapon` / `UFortWeaponItemDefinition`
-
-| Name | Offset | Label |
-|---|---|---|
-| **CurrentWeapon** | `0x9F8` | `AFortPawn::CurrentWeapon` |
-| **WeaponData** | `0x698` | `AFortWeapon::WeaponData` |
-| **ItemName** | `0x38` | `UItemDefinitionBase::ItemName` |
-| **AmmoCount** | `0x1230` | `AFortWeapon::AmmoCount` |
-| **bIsReloadingWeapon** | `0x3B9` | `AFortWeapon::bIsReloadingWeapon` (bit 0) |
-| **LastFireTime** | `0x1124` | `AFortWeapon::LastFireTime` |
-| **LastFireTimeVerified** | `0x112C` | `AFortWeapon::LastFireTimeVerified` |
-| **LastDamagedTime** | `0xE70` | `AFortPawn::LastDamagedTime` |
-| **ProjectileSpeed** | `0x2428` | `AFortWeapon` projectile speed (float on weapon) |
-| **ProjectileGravity** | `0x242C` | `AFortWeapon::ProjectileGravityScale` — `ProjectileSpeed + 0x4` |
-| **ComponentVelocity** | `0x180` | `USceneComponent::ComponentVelocity` (read from `RootComponent`) |
-
-### Aim
-
-`AFortPlayerController` / `APlayerController`
-
-| Name | Offset | Label |
-|---|---|---|
-| **TargetedFortPawn** | `0x17B8` | `AFortPlayerController::TargetedFortPawn` |
-| **LocationUnderReticle** | `0x2280` | `AFortPlayerController::LocationUnderReticle` |
-| **NetConnection** | `0x4B0` | `APlayerController::NetConnection` |
-| **RotationInput** | `0x4B8` | Rotation write — `NetConnection + 0x08` |
-| **WeaponOffsetCorrection** | `0x2440` | `AFortPlayerController::WeaponOffsetCorrection` |
-| **WeaponRecoilOffset** | `0x2428` | `AFortPlayerController::WeaponRecoilOffset` |
-| **PlayerAimOffset** | `0x2410` | `AFortPlayerController::PlayerAimOffset` |
-
-### Loot
-
-`ABuildingContainer` (chest / ammo box)
-
-| Name | Offset | Label |
-|---|---|---|
-| **SpawnSourceOverride** | `0xBC8` | `ABuildingContainer::SpawnSourceOverride` |
-| **SearchedFlags** | `0xD32` | `ABuildingContainer` (`bAlreadySearched` bit 4) |
-| **SearchText** | `0xD90` | `ABuildingContainer::SearchText` |
-| **ChosenRandomUpgrade** | `0xC14` | `ABuildingContainer::ChosenRandomUpgrade` |
-
-### Pickup
-
-`AFortPickup` (floor loot)
-
-| Name | Offset | Label |
-|---|---|---|
-| **SimulatingTooLongLength** | `0x298` | `AFortPickup` |
-| **PrimaryPickupItemEntry** | `0x370` | `AFortPickup` |
-| **PickupFlags** | `0x294` | `AFortPickup` (`bPickedUp` bit 1) |
-| **PickupExtendedFlags** | `0x295` | `AFortPickup` (`bClientUseInterpolationOnly` bit 1) |
-| **PickupLocationData** | `0x418` | `AFortPickup` (`FFortPickupLocationData`) |
-| **ItemEntryItemDefinition** | `0x10` | `FItemEntry` → `UItemDefinitionBase* ItemDefinition` |
-| **ItemEntryItemDataList** | `0x28` | `FItemEntry::ItemData.DataList` (`FItemComponentDataList`) |
-| **ItemDefinitionName** | `0x38` | `UItemDefinitionBase::ItemName` |
-| **ItemDefinitionDataList** | `0x68` | `UItemDefinitionBase::DataList` |
-| **WeaponDisplayTier** | `0x296` | `UFortWeaponItemDefinition::DisplayTier` |
-| **RarityStruct** | `0x197B5790` | `GRarityStruct` — module offset, not an absolute pointer |
 
 ---
 
