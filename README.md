@@ -5,13 +5,14 @@ Up-to-date Unreal Engine offsets for Fortnite, dumped as both a C++ header (`off
 | | |
 |---|---|
 | **Last updated** | December 5, 2026 |
-| **Last checked** | December 7, 2026 at 12:06 AM ET |
+| **Last checked** | December 5, 2026 at 5:40 PM PT |
 | **Status** | Fortnite+Release-42.40-CL-59343437 |
 | **Formats** | `offsets.h` · `offsets.json` |
 | **SDK Viewer** | [underscores.dev](https://underscores.dev/) |
+| **Discord** | [discord.gg/nzZu7ZbdWZ](https://discord.gg/nzZu7ZbdWZ) |
 | **Contact** | [t.me/ReadAccess](https://t.me/ReadAccess) |
 
-> Offsets change every Fortnite update. If something reads as null or garbage after a patch, grab the latest dump from this repo before anything else.
+> Offsets change every Fortnite update. If something reads as null or garbage after a patch, grab the latest dump from this repo before anything else. Join the [Discord](https://discord.gg/nzZu7ZbdWZ) to stay on top of new game builds, offset drops, and changelog posts.
 
 ---
 
@@ -138,4 +139,4 @@ These headers are examples of how the offsets are typically read. Copy what you 
 - **UWORLD** — The value at `0x1C5CA2F0` is encrypted. Decrypt is not in this repo yet. Use `gEngine` → GameViewport → `+0x78` for `UWorld`.
 - **Validation** — Always null-check pointers (`UWorld`, pawn, mesh, weapon). A bad chain is the usual cause of crashes after an update.
 
-Offsets outdated? Ping **[@ReadAccess](https://t.me/ReadAccess)** on Telegram.
+Offsets outdated? Join **[Discord](https://discord.gg/nzZu7ZbdWZ)** for the latest updates, or ping **[@ReadAccess](https://t.me/ReadAccess)** on Telegram.
