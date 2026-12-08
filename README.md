@@ -5,7 +5,7 @@ Up-to-date Unreal Engine offsets for Fortnite, dumped as both a C++ header (`off
 | | |
 |---|---|
 | **Last updated** | December 5, 2026 |
-| **Last checked** | December 8, 2026 at 9:39 AM ET |
+| **Last checked** | December 8, 2026 at 9:54 AM ET |
 | **Status** | Fortnite+Release-44.00-CL-61084164 |
 | **Formats** | `offsets.h` · `offsets.json` |
 | **SDK Viewer** | [underscores.dev](https://underscores.dev/) |
