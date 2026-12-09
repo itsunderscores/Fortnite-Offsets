@@ -4,9 +4,9 @@ Up-to-date Unreal Engine offsets for Fortnite, dumped as both a C++ header (`off
 
 | | |
 |---|---|
-| **Last updated** | December 5, 2026 |
+| **Last updated** | December 9, 2026 |
 | **Last checked** | December 9, 2026 at 6:28 PM ET |
-| **Status** | Fortnite+Release-44.00-CL-61084164 |
+| **Status** | Fortnite+Release-44.00-CL-61384392 |
 | **Formats** | `offsets.h` · `offsets.json` |
 | **SDK Viewer** | [underscores.dev](https://underscores.dev/) |
 | **Discord** | [discord.gg/nzZu7ZbdWZ](https://discord.gg/nzZu7ZbdWZ) |
@@ -70,7 +70,7 @@ auto pawn          = Read<uintptr_t>(controller + offsets::player::LocalPawn);
 auto mesh          = Read<uintptr_t>(pawn + offsets::player::Mesh);
 ```
 
-`UWORLD` at `0x1C5CA2F0` is encrypted. There is no decrypt in this dump yet — use the chain above.
+`UWORLD` at `0x1BDD0240` is encrypted. There is no decrypt in this dump yet — use the chain above.
 
 If you load offsets at runtime instead of compiling them in, parse `offsets.json`. The keys match the C++ names.
 
