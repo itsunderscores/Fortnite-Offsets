@@ -2,11 +2,11 @@ namespace offsets
 {
     namespace core
     {
-        constexpr std::uintptr_t UWORLD = 0x1BDD0240; // GWorld (calculated)
-        constexpr std::uintptr_t gEngine = 0x1BDD1CC8; // GEngine (calculated)
+        constexpr std::uintptr_t UWORLD = 0x1C753820; // GWorld (calculated)
+        constexpr std::uintptr_t gEngine = 0x1C755308; // GEngine (calculated)
         constexpr std::uintptr_t GameViewport = 0xB70; // Engine::GameViewport
-        constexpr std::uintptr_t GameInstance = 0x248; // UWorld::OwningGameInstance
-        constexpr std::uintptr_t GameState = 0x1D0; // UWorld::GameState
+        constexpr std::uintptr_t GameInstance = 0x250; // UWorld::OwningGameInstance
+        constexpr std::uintptr_t GameState = 0x1D8; // UWorld::GameState
         constexpr std::uintptr_t RootComponent = 0x1B0; // AActor::RootComponent
         constexpr std::uintptr_t ComponentToWorld = 0x1E0; // USceneComponent::ComponentToWorld (calculated)
         constexpr std::uintptr_t BoneArray = 0x660; // BoneArray (calculated)
@@ -19,10 +19,10 @@ namespace offsets
         constexpr std::uintptr_t FOV = 0x37C; // FOV (calculated)
         constexpr std::uintptr_t ServerWorldTime = 0x2B0; // AGameStateBase::ServerWorldTimeSecondsDelta
         constexpr std::uintptr_t LastRenderTime = 0x32C; // LastRenderTime (calculated)
-        constexpr std::uintptr_t PersistentLevel = 0x40; // UWorld::PersistentLevel
-        constexpr std::uintptr_t Levels = 0x1E8; // UWorld::Levels
-        constexpr std::uintptr_t Actors = 0xA0; // Actors (calculated)
-        constexpr std::uintptr_t ReviveFromDBNOTime = 0x5050; // AFortPlayerPawnAthena::ReviveFromDBNOTime
+        constexpr std::uintptr_t PersistentLevel = 0x38; // UWorld::PersistentLevel
+        constexpr std::uintptr_t Levels = 0x1F0; // UWorld::Levels
+        constexpr std::uintptr_t Actors = 0x40; // Actors (calculated)
+        constexpr std::uintptr_t ReviveFromDBNOTime = 0x4F40; // AFortPlayerPawnAthena::ReviveFromDBNOTime
         constexpr std::uintptr_t LifespanAfterDeath = 0x10F0; // AFortAthenaVehicle::LifespanAfterDeath
         constexpr std::uintptr_t ServerCriticalHealth = 0x1C6C; // AFortAthenaVehicle::ServerCriticalHealth
         constexpr std::uintptr_t CachedComponentSpaceTransforms = 0x9B8; // USkinnedMeshComponent::CachedComponentSpaceTransforms
@@ -51,27 +51,27 @@ namespace offsets
     namespace weapon
     {
         constexpr std::uintptr_t CurrentWeapon = 0x9F8; // AFortPawn::CurrentWeapon
-        constexpr std::uintptr_t WeaponData = 0x698; // AFortWeapon::WeaponData
+        constexpr std::uintptr_t WeaponData = 0x6C0; // AFortWeapon::WeaponData
         constexpr std::uintptr_t ItemName = 0x38; // UItemDefinitionBase::ItemName
-        constexpr std::uintptr_t AmmoCount = 0x1228; // AFortWeapon::AmmoCount
-        constexpr std::uintptr_t bIsReloadingWeapon = 0x3C9; // AFortWeapon::bIsReloadingWeapon
-        constexpr std::uintptr_t LastFireTime = 0x1124; // AFortWeapon::LastFireTime
-        constexpr std::uintptr_t LastFireTimeVerified = 0x112C; // AFortWeapon::LastFireTimeVerified
+        constexpr std::uintptr_t AmmoCount = 0x1388; // AFortWeapon::AmmoCount
+        constexpr std::uintptr_t bIsReloadingWeapon = 0x3B9; // AFortWeapon::bIsReloadingWeapon
+        constexpr std::uintptr_t LastFireTime = 0x127C; // AFortWeapon::LastFireTime
+        constexpr std::uintptr_t LastFireTimeVerified = 0x1284; // AFortWeapon::LastFireTimeVerified
         constexpr std::uintptr_t LastDamagedTime = 0xE84; // AFortPawn::LastDamagedTime
-        constexpr std::uintptr_t ProjectileSpeed = 0x241c; // ProjectileSpeed (calculated)
-        constexpr std::uintptr_t ProjectileGravity = 0x2420; // ProjectileGravity (calculated)
+        constexpr std::uintptr_t ProjectileSpeed = 0x2608; // ProjectileSpeed (calculated)
+        constexpr std::uintptr_t ProjectileGravity = 0x260C; // ProjectileGravity (calculated)
         constexpr std::uintptr_t ComponentVelocity = 0x180; // USceneComponent::ComponentVelocity
     }
 
     namespace aim
     {
-        constexpr std::uintptr_t TargetedFortPawn = 0x17B8; // AFortPlayerController::TargetedFortPawn
-        constexpr std::uintptr_t LocationUnderReticle = 0x2280; // AFortPlayerController::LocationUnderReticle
+        constexpr std::uintptr_t TargetedFortPawn = 0x17C8; // AFortPlayerController::TargetedFortPawn
+        constexpr std::uintptr_t LocationUnderReticle = 0x21A0; // AFortPlayerController::LocationUnderReticle
         constexpr std::uintptr_t NetConnection = 0x4B0; // APlayerController::NetConnection
         constexpr std::uintptr_t RotationInput = 0x4B8; // NetConnection + 0x08
-        constexpr std::uintptr_t WeaponOffsetCorrection = 0x2440; // AFortPlayerController::WeaponOffsetCorrection
-        constexpr std::uintptr_t WeaponRecoilOffset = 0x2428; // AFortPlayerController::WeaponRecoilOffset
-        constexpr std::uintptr_t PlayerAimOffset = 0x2410; // AFortPlayerController::PlayerAimOffset
+        constexpr std::uintptr_t WeaponOffsetCorrection = 0x2360; // AFortPlayerController::WeaponOffsetCorrection
+        constexpr std::uintptr_t WeaponRecoilOffset = 0x2348; // AFortPlayerController::WeaponRecoilOffset
+        constexpr std::uintptr_t PlayerAimOffset = 0x2330; // AFortPlayerController::PlayerAimOffset
     }
 
     namespace loot
@@ -91,7 +91,7 @@ namespace offsets
         constexpr std::uintptr_t ItemDefinitionDataList = 0x68; // UFortItemDefinition::DataList
         constexpr std::uintptr_t ItemEntryItemDataList = 0x28; // FItemEntry::ItemData
         constexpr std::uintptr_t WeaponDisplayTier = 0x296; // UFortItemDefinition::Tier or FortWeaponItemDefinition::DisplayTier
-        constexpr std::uintptr_t RarityStruct = 0x18EA0390; // GRarityStruct (calculated)
+        constexpr std::uintptr_t RarityStruct = 0x197C4440; // GRarityStruct (calculated)
         constexpr std::uintptr_t PickupFlags = 0x294; // AFortPickup::bPickedUp
         constexpr std::uintptr_t PickupExtendedFlags = 0x295; // AFortPickup::bClientUseInterpolationOnly
         constexpr std::uintptr_t PickupLocationData = 0x418; // AFortPickup::PickupLocationData
